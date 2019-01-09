@@ -60,3 +60,10 @@ public class Circle extends Shape{
 - From a design standpoint, make the constructor `Protected` if it's to be consumed by subclasses  
 - Note: If you don't call the super constructor from a child class it will try to call the default  
         constructor for the parent class, if there is none == compiler error.
+
+
+Student Question: When is it better to use inheritance?  
+Tom: Lets say you have a `UniversityCourse` that uses `LinkedList`. Is everything in `LinkedList` needed
+     for the `UniveristyCourse` class?  
+     **UniversityCourse IS-A LinkedList?? No.**  
+     This would be code smell (refused request/liskov substitution principle) //wiki note: check spelling//
