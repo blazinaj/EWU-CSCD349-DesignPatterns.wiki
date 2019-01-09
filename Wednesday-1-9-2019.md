@@ -30,10 +30,33 @@ public abstract class Shape{
    public String getName(){
       return this.name;
    }
+   
+   protected Shape(String name){
+      this.name = name;
+   }
 }
 
 public class Circle extends Shape{
-   //Can only access the public getter method and thus properly encapsulates the private field
+   //Can only access the public getter method 
+   //for name and thus properly encapsulates the private field
+   
+   private double radius;
+   private Point center;
+
+   public Circle(double radius, Point center){
+      // If we don't explicitly call the super constructor the compile will try
+      // to call the default constructor for the parent class
+      // since the parent has no default constructor == compiler error
+
+      super("Circle"); //sets parent `name` field
+      setRadius(radius); // **GOOD DESIGN:** use set methods to scrub and ensure valid state!!!!
+      setPoint(center);
+   }
 }
 ```
 
+**The proper place to initialize a field is in the constructor for the class that owns it**
+
+- From a design standpoint, make the constructor `Protected` if it's to be consumed by subclasses  
+- Note: If you don't call the super constructor from a child class it will try to call the default  
+        constructor for the parent class, if there is none == compiler error.
