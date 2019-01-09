@@ -19,5 +19,21 @@
 
 What is inherited from the parent class?  
 **EVERYTHING**  
+
 What can be accessed from the parent class?  
 **`Public` and `Protected` content**
+
+example:
+```
+public abstract class Shape{
+   private String name;
+   public String getName(){
+      return this.name;
+   }
+}
+
+public class Circle extends Shape{
+   //Can only access the public getter method and thus properly encapsulates the private field
+}
+```
+
